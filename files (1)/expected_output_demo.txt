@@ -1,0 +1,41 @@
+--- LinearScan (K=3)
+  suggest(       'ca') -> ['cat', 'car', 'card']       expected ['cat', 'car', 'card']       PASS
+  suggest(      'car') -> ['car', 'card', 'care']      expected ['car', 'card', 'care']      PASS
+  suggest(       'do') -> ['dog', 'do', 'dot']         expected ['dog', 'do', 'dot']         PASS
+  suggest(         '') -> ['cat', 'dog', 'car']        expected ['cat', 'dog', 'car']        PASS
+  suggest(      'cab') -> ['cab']                      expected ['cab']                      PASS
+  suggest(    'zebra') -> []                           expected []                           PASS
+  suggest(      'cax') -> []                           expected []                           PASS
+  suggest('catalogue') -> []                           expected []                           PASS
+  after 60 x bump('card'): suggest('ca') -> ['card', 'cat', 'car'] expected ['card', 'cat', 'car'] PASS
+--- SortedBisect (K=3)
+  suggest(       'ca') -> ['cat', 'car', 'card']       expected ['cat', 'car', 'card']       PASS
+  suggest(      'car') -> ['car', 'card', 'care']      expected ['car', 'card', 'care']      PASS
+  suggest(       'do') -> ['dog', 'do', 'dot']         expected ['dog', 'do', 'dot']         PASS
+  suggest(         '') -> ['cat', 'dog', 'car']        expected ['cat', 'dog', 'car']        PASS
+  suggest(      'cab') -> ['cab']                      expected ['cab']                      PASS
+  suggest(    'zebra') -> []                           expected []                           PASS
+  suggest(      'cax') -> []                           expected []                           PASS
+  suggest('catalogue') -> []                           expected []                           PASS
+  after 60 x bump('card'): suggest('ca') -> ['card', 'cat', 'car'] expected ['card', 'cat', 'car'] PASS
+--- TrieRank (K=3)
+  suggest(       'ca') -> ['cat', 'car', 'card']       expected ['cat', 'car', 'card']       PASS
+  suggest(      'car') -> ['car', 'card', 'care']      expected ['car', 'card', 'care']      PASS
+  suggest(       'do') -> ['dog', 'do', 'dot']         expected ['dog', 'do', 'dot']         PASS
+  suggest(         '') -> ['cat', 'dog', 'car']        expected ['cat', 'dog', 'car']        PASS
+  suggest(      'cab') -> ['cab']                      expected ['cab']                      PASS
+  suggest(    'zebra') -> []                           expected []                           PASS
+  suggest(      'cax') -> []                           expected []                           PASS
+  suggest('catalogue') -> []                           expected []                           PASS
+  after 60 x bump('card'): suggest('ca') -> ['card', 'cat', 'car'] expected ['card', 'cat', 'car'] PASS
+--- TrieTopK (K=3)
+  suggest(       'ca') -> ['cat', 'car', 'card']       expected ['cat', 'car', 'card']       PASS
+  suggest(      'car') -> ['car', 'card', 'care']      expected ['car', 'card', 'care']      PASS
+  suggest(       'do') -> ['dog', 'do', 'dot']         expected ['dog', 'do', 'dot']         PASS
+  suggest(         '') -> ['cat', 'dog', 'car']        expected ['cat', 'dog', 'car']        PASS
+  suggest(      'cab') -> ['cab']                      expected ['cab']                      PASS
+  suggest(    'zebra') -> []                           expected []                           PASS
+  suggest(      'cax') -> []                           expected []                           PASS
+  suggest('catalogue') -> []                           expected []                           PASS
+  after 60 x bump('card'): suggest('ca') -> ['card', 'cat', 'car'] expected ['card', 'cat', 'car'] PASS
+ALL PASS
